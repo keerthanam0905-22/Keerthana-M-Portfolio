@@ -192,6 +192,8 @@ export default function ConnectView({ profile, accent, onBack }) {
             <div className="connect-links-grid">
               {connect.links.map((link, index) => {
                 const isExternal = link.href.startsWith('http');
+                const isPdf = link.href.toLowerCase().endsWith('.pdf');
+                const opensNewTab = isExternal || isPdf;
                 const variant = CARD_VARIANTS[link.id] || CARD_VARIANTS.email;
 
                 return (
@@ -210,10 +212,10 @@ export default function ConnectView({ profile, accent, onBack }) {
                       '--icon-delay': `${280 + index * 90}ms`,
                     }}
                     href={link.href}
-                    target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    target={opensNewTab ? '_blank' : undefined}
+                    rel={opensNewTab ? 'noopener noreferrer' : undefined}
                     aria-label={
-                      isExternal
+                      opensNewTab
                         ? `${link.label}: ${link.value} (opens in a new tab)`
                         : `${link.label}: ${link.value}`
                     }
@@ -228,7 +230,11 @@ export default function ConnectView({ profile, accent, onBack }) {
                     <p>{link.description}</p>
                     <div className="connect-value">{link.value}</div>
                     <span className="connect-cta">
-                      {isExternal ? 'Open Profile ->' : 'Send Message ->'}
+                      {isPdf
+                        ? 'View Resume ->'
+                        : isExternal
+                          ? 'Open Profile ->'
+                          : 'Send Message ->'}
                     </span>
                   </TiltCard>
                 );

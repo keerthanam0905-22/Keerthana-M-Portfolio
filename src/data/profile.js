@@ -82,9 +82,9 @@ export const profile = {
       {
         id: 'portfolio',
         label: 'Resume / CV',
-        value: 'Available on request',
-        href: 'mailto:keerthana.murugesan905@gmail.com?subject=Resume%20Request',
-        description: 'Request an up-to-date copy of my academic and project resume.',
+        value: 'View Resume (PDF)',
+        href: '/media/resume/Keerthana-M-Resume.pdf',
+        description: 'View or download my up-to-date academic and project resume.',
       },
     ],
   },
