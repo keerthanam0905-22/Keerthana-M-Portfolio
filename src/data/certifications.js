@@ -9,7 +9,7 @@ export const certifications = [
     issuerLines: ['SWAYAM NPTEL', 'IIT Kharagpur'],
     year: '2026',
     theme: 'algorithms',
-    file: '/media/certifications/WhatsApp Image 2026-12-17 at 7.54.56 PM.jpeg',
+    file: '/media/certifications/NOC26CS42S65220413103158278.pdf',
     fileAlt: 'Fundamental Algorithms: Design and Analysis certificate',
   },
   {
