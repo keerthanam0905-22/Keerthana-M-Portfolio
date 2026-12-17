@@ -115,12 +115,49 @@
   .scene-stage {
     height: auto;
     min-height: 100dvh;
-    overflow: visible;
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .cork-surface {
+    background-attachment: scroll;
+    overflow-x: clip;
   }
 
   .scene-top-nav {
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .scene-nav-desk-btn {
+    align-self: flex-start;
+    min-height: 40px;
+    padding: 0.42rem 0.95rem;
+    font-size: 0.8rem;
+  }
+
+  .scene-nav-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.4rem;
+    padding-bottom: 0.15rem;
+    max-width: 100%;
+  }
+
+  .scene-nav-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scene-nav-pill {
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 0.42rem 0.85rem;
+    font-size: 0.78rem;
   }
 }
 

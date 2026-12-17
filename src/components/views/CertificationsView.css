@@ -662,6 +662,32 @@
 
   .cert-hanging-doc {
     transform: none;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .cert-modal-card {
+    width: calc(100vw - 1.25rem);
+    max-height: 90dvh;
+    padding: 1rem;
+  }
+
+  .cert-modal-close-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cert-pdf-wrap {
+    height: 52dvh;
+  }
+
+  .cert-pdf-external-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-align: center;
   }
 }
 

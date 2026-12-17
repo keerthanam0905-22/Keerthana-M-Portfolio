@@ -692,6 +692,11 @@
 }
 
 @media (max-width: 640px) {
+  .mfg-stage-viewport {
+    padding: 0.9rem 0.75rem 1.25rem;
+    overflow-x: hidden;
+  }
+
   .mfg-mini-slots,
   .mfg-walkthrough-grid,
   .mfg-stack-grid {
@@ -700,6 +705,17 @@
 
   .mfg-controls-bar {
     justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .mfg-nav-btn,
+  .mfg-pause-btn,
+  .mfg-back-btn,
+  .mfg-repo-btn,
+  .mfg-closing-repo,
+  .mfg-replay-btn,
+  .mfg-return-btn {
+    min-height: 44px;
   }
 
   .mfg-pill-label {

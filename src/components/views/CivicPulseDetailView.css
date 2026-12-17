@@ -768,6 +768,11 @@
 }
 
 @media (max-width: 640px) {
+  .cp-stage-viewport {
+    padding: 0.9rem 0.75rem 1.25rem;
+    overflow-x: hidden;
+  }
+
   .cp-slots-grid,
   .cp-stack-grid,
   .cp-highlights-grid,
@@ -777,6 +782,17 @@
 
   .cp-controls-bar {
     justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .cp-nav-btn,
+  .cp-pause-btn,
+  .cp-back-btn,
+  .cp-repo-btn,
+  .cp-closing-repo,
+  .cp-replay-btn,
+  .cp-return-btn {
+    min-height: 44px;
   }
 
   .cp-pill-label {

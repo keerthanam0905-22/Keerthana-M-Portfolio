@@ -711,6 +711,11 @@
 }
 
 @media (max-width: 640px) {
+  .qm-stage-viewport {
+    padding: 0.9rem 0.75rem 1.25rem;
+    overflow-x: hidden;
+  }
+
   .qm-problem-grid,
   .qm-triage-grid,
   .qm-roles-grid,
@@ -720,6 +725,17 @@
 
   .qm-controls-bar {
     justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .qm-nav-btn,
+  .qm-pause-btn,
+  .qm-back-btn,
+  .qm-repo-btn,
+  .qm-closing-repo,
+  .qm-replay-btn,
+  .qm-return-btn {
+    min-height: 44px;
   }
 
   .qm-pill-label {

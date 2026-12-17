@@ -923,8 +923,27 @@
 }
 
 @media (max-width: 720px) {
+  .cinema-stage-viewport {
+    padding: 0.9rem 0.75rem 1.25rem;
+    overflow-x: hidden;
+  }
+
   .cinema-controls-bar {
     justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .cinema-nav-btn,
+  .cinema-pause-btn,
+  .cinema-back-btn,
+  .cinema-link-btn,
+  .cinema-replay-btn {
+    min-height: 44px;
+  }
+
+  .cinema-dashboard-img {
+    max-width: 100%;
+    height: auto;
   }
 
   .cinema-pill-label {

@@ -580,10 +580,16 @@
 }
 
 @media (max-width: 640px) {
+  .projects-reel-center {
+    padding: 0.5rem 0.5rem 1rem;
+  }
+
   .reel-3d-stage {
-    --reel-rx: 215px;
-    --reel-rz: 140px;
-    height: 430px;
+    --reel-rx: 132px;
+    --reel-rz: 120px;
+    height: 390px;
+    overflow: hidden;
+    touch-action: pan-y;
   }
 
   .reel-frame-outer {
@@ -593,8 +599,22 @@
   }
 
   .reel-frame-segment {
-    width: 78vw;
-    max-width: 300px;
+    width: 72vw;
+    max-width: 268px;
+  }
+
+  .reel-controls-row {
+    gap: 0.65rem;
+  }
+
+  .reel-nav-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .reel-dot {
+    min-width: 18px;
+    min-height: 18px;
   }
 }
 

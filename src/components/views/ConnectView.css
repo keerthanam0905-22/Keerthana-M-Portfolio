@@ -547,6 +547,29 @@
   }
 }
 
+@media (max-width: 640px) {
+  .connect-header-sparkle {
+    display: none;
+  }
+
+  .connect-invite-card,
+  .connect-stage .connect-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .connect-stage .copy-email-btn {
+    width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .connect-stage .connect-card {
+    min-height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .connect-hand-kicker,
   .connect-cinematic-title,

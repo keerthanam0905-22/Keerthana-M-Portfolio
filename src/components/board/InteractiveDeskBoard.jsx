@@ -436,6 +436,30 @@ export default function InteractiveDeskBoard({
         </div>
       </div>
 
+      <nav
+        className="desk-mobile-quicknav"
+        aria-label="Quick section navigation"
+      >
+        <p className="desk-mobile-hint">
+          Tap a sticky note above or choose a section below:
+        </p>
+        <div className="desk-mobile-pills">
+          {sections.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              className="desk-mobile-pill"
+              disabled={isBusy}
+              style={{ '--pill-accent': section.accent }}
+              onClick={(event) => handleHotspotClick(section, event)}
+            >
+              <span className="desk-mobile-pill-dot" aria-hidden="true" />
+              <span>{section.title}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
       {paperRect && selectedSection && (
         <div
           className={`desk-paper-sheet ${

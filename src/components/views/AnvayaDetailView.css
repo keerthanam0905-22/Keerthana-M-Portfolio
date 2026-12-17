@@ -820,6 +820,11 @@
 }
 
 @media (max-width: 640px) {
+  .anv-stage-viewport {
+    padding: 0.9rem 0.75rem 1.25rem;
+    overflow-x: hidden;
+  }
+
   .anv-problem-grid,
   .anv-tech-grid {
     grid-template-columns: 1fr;
@@ -827,6 +832,17 @@
 
   .anv-controls-bar {
     justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .anv-nav-btn,
+  .anv-pause-btn,
+  .anv-back-btn,
+  .anv-repo-btn,
+  .anv-closing-repo,
+  .anv-replay-btn,
+  .anv-return-btn {
+    min-height: 44px;
   }
 
   .anv-pill-label {
