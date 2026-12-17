@@ -1,0 +1,105 @@
+.desk-intro-scene {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #1a0c0e;
+}
+
+.desk-intro-viewport {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 14%;
+}
+
+.desk-intro-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.desk-intro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(22, 8, 10, 0.48) 0%,
+    rgba(22, 8, 10, 0) 24%
+  );
+}
+
+.desk-intro-trigger {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.25rem, 4vh, 2.5rem);
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 0.7rem 1.45rem;
+  border: 1px solid rgba(255, 240, 219, 0.38);
+  border-radius: 999px;
+  background: rgba(34, 12, 16, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff6ea;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.desk-intro-trigger:hover {
+  background: rgba(92, 26, 34, 0.88);
+  border-color: rgba(255, 240, 219, 0.65);
+  transform: translateX(-50%) translateY(-1px);
+}
+
+.desk-intro-trigger:focus-visible {
+  outline: 2px solid #f6e7a8;
+  outline-offset: 3px;
+}
+
+.desk-intro-trigger:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .desk-intro-image {
+    object-position: 50% 0%;
+  }
+
+  .desk-intro-viewport {
+    transform-origin: 50% 14%;
+  }
+}
+
+@media (max-width: 640px) {
+  .desk-intro-image {
+    object-position: 50% 0%;
+  }
+
+  .desk-intro-trigger {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-intro-trigger,
+  .desk-intro-trigger:hover {
+    transition: none;
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,51 @@
+export const boardSections = [
+  {
+    id: 'about',
+    title: 'ABOUT ME',
+    accent: '#f29e89',
+    paperTint: '#fdf0ea',
+    hotspot: { left: '31.4%', top: '21.8%', width: '9.8%', height: '16.0%', rotate: '-2deg' },
+  },
+  {
+    id: 'projects',
+    title: 'MY PROJECTS',
+    accent: '#f0b663',
+    paperTint: '#fcf4e3',
+    hotspot: { left: '44.2%', top: '21.4%', width: '9.5%', height: '15.8%', rotate: '-0.5deg' },
+  },
+  {
+    id: 'tech-stack',
+    title: 'TECH STACK',
+    accent: '#b8c89e',
+    paperTint: '#f4f7ee',
+    hotspot: { left: '56.4%', top: '21.5%', width: '9.5%', height: '15.8%', rotate: '1deg' },
+  },
+  {
+    id: 'achievements',
+    title: 'ACHIEVEMENTS',
+    accent: '#cd9cc4',
+    paperTint: '#f9f0f7',
+    hotspot: { left: '68.0%', top: '22.4%', width: '9.8%', height: '16.0%', rotate: '2deg' },
+  },
+  {
+    id: 'education',
+    title: 'EDUCATION',
+    accent: '#eebc6b',
+    paperTint: '#fcf5e4',
+    hotspot: { left: '35.1%', top: '39.8%', width: '9.8%', height: '16.2%', rotate: '-2deg' },
+  },
+  {
+    id: 'certifications',
+    title: 'CERTIFICATIONS',
+    accent: '#e4a7c4',
+    paperTint: '#fbf1f6',
+    hotspot: { left: '48.9%', top: '40.0%', width: '9.8%', height: '15.8%', rotate: '-1deg' },
+  },
+  {
+    id: 'connect',
+    title: "LET'S CONNECT",
+    accent: '#f5c273',
+    paperTint: '#fdf6e6',
+    hotspot: { left: '63.5%', top: '40.2%', width: '9.8%', height: '16.0%', rotate: '1.5deg' },
+  },
+];

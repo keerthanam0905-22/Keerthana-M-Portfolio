@@ -1,0 +1,573 @@
+@keyframes connectKickerToss {
+  0% {
+    opacity: 0;
+    transform: translate(-44px, -28px) rotate(-12deg) scale(0.7);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(5px, 3px) rotate(2.5deg) scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-1.2deg) scale(1);
+  }
+}
+
+@keyframes connectHeadingThrow {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px) rotate(-8deg) scale(0.42);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(7px) rotate(2.4deg) scale(1.09);
+  }
+  78% {
+    transform: translateY(-3px) rotate(-1.1deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes connectSparklePop {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-55deg);
+  }
+  62% {
+    opacity: 0.96;
+    transform: scale(1.26) rotate(14deg);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes connectDecoToss {
+  0% {
+    opacity: 0;
+    transform: translate(var(--deco-x, 40px), var(--deco-y, -40px))
+      rotate(var(--deco-rot, -25deg)) scale(0.4);
+  }
+  65% {
+    opacity: 0.92;
+    transform: translate(0, -4px) rotate(calc(var(--deco-end-rot, 0deg) + 6deg))
+      scale(1.12);
+  }
+  100% {
+    opacity: 0.88;
+    transform: translate(0, 0) rotate(var(--deco-end-rot, 0deg)) scale(1);
+  }
+}
+
+@keyframes connectUnderlineDraw {
+  0% {
+    stroke-dashoffset: 310;
+    opacity: 0.35;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes connectInviteToss {
+  0% {
+    opacity: 0;
+    transform: translate(-120px, 40px) rotate(-9deg) scale(0.82);
+    box-shadow: 0 36px 64px rgba(8, 1, 3, 0.65);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(10px, -5px) rotate(1.6deg) scale(1.025);
+  }
+  82% {
+    transform: translate(-3px, 2px) rotate(-0.8deg) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-0.8deg) scale(1);
+  }
+}
+
+@keyframes connectIntroPop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes connectButtonPop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) rotate(-4deg) scale(0.8);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-3px) rotate(1.5deg) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes connectCardToss {
+  0% {
+    opacity: 0;
+    transform: translate(var(--toss-x, 60px), var(--toss-y, -60px))
+      rotate(var(--toss-rot, 10deg)) scale(0.76);
+    box-shadow: 0 34px 60px rgba(8, 1, 3, 0.62);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(0, -6px) rotate(calc(var(--toss-rot, 10deg) * -0.18))
+      scale(1.04);
+  }
+  82% {
+    transform: translate(0, 2px) rotate(calc(var(--settle-rot, 0deg) * 1.4))
+      scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(var(--settle-rot, 0deg)) scale(1);
+  }
+}
+
+@keyframes connectIconPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.18) rotate(7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.connect-page {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.connect-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1380px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Decorative Tossed Paper Cut-outs in Outer Corners */
+.connect-deco-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.connect-deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 12px 24px rgba(10, 2, 4, 0.35);
+}
+
+.connect-deco-sage {
+  width: 54px;
+  height: 54px;
+  top: 16%;
+  left: 3.5%;
+  background: radial-gradient(circle at 30% 30%, #eef5e8 0%, #c5d9b5 100%);
+  border: 2px dashed rgba(68, 96, 56, 0.35);
+  --deco-x: -70px;
+  --deco-y: -50px;
+  --deco-rot: -30deg;
+  --deco-end-rot: -8deg;
+  animation: connectDecoToss 680ms cubic-bezier(0.22, 1.3, 0.36, 1) 280ms both;
+}
+
+.connect-deco-peach {
+  width: 38px;
+  height: 38px;
+  bottom: 12%;
+  right: 3%;
+  background: radial-gradient(circle at 30% 30%, #fff0e4 0%, #f4c6a8 100%);
+  border: 1.5px solid rgba(122, 31, 43, 0.22);
+  --deco-x: 65px;
+  --deco-y: 55px;
+  --deco-rot: 25deg;
+  --deco-end-rot: 10deg;
+  animation: connectDecoToss 640ms cubic-bezier(0.22, 1.3, 0.36, 1) 420ms both;
+}
+
+.connect-deco-pill {
+  position: absolute;
+  top: 15%;
+  right: 4%;
+  padding: 0.34rem 0.95rem;
+  border-radius: 999px;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-burgundy);
+  background: linear-gradient(175deg, #f9e2e7 0%, #ecc5ce 100%);
+  border: 1px solid rgba(122, 31, 43, 0.22);
+  box-shadow: 0 10px 22px rgba(10, 2, 4, 0.32);
+  --deco-x: 80px;
+  --deco-y: -45px;
+  --deco-rot: 22deg;
+  --deco-end-rot: 7deg;
+  animation: connectDecoToss 720ms cubic-bezier(0.22, 1.32, 0.36, 1) 340ms both;
+}
+
+.connect-deco-starburst {
+  position: absolute;
+  filter: drop-shadow(0 8px 16px rgba(10, 2, 4, 0.36));
+}
+
+.connect-starburst-mustard {
+  width: 44px;
+  height: 44px;
+  bottom: 13%;
+  left: 3%;
+  color: #f3ce6d;
+  --deco-x: -75px;
+  --deco-y: 60px;
+  --deco-rot: -45deg;
+  --deco-end-rot: -12deg;
+  animation: connectDecoToss 700ms cubic-bezier(0.22, 1.32, 0.36, 1) 460ms both;
+}
+
+.connect-starburst-lavender {
+  width: 34px;
+  height: 34px;
+  top: 46%;
+  right: 2.2%;
+  color: #dfd0f0;
+  --deco-x: 70px;
+  --deco-y: -20px;
+  --deco-rot: 40deg;
+  --deco-end-rot: 15deg;
+  animation: connectDecoToss 660ms cubic-bezier(0.22, 1.32, 0.36, 1) 520ms both;
+}
+
+/* Centered Scrapbook Heading with Pill Kicker & Starbursts */
+.connect-cinematic-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0.1rem auto clamp(0.75rem, 2vh, 1.4rem);
+  padding: 0 2.75rem;
+  max-width: 760px;
+}
+
+.connect-header-sparkle {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(10, 2, 4, 0.35));
+}
+
+.connect-sparkle-left {
+  left: 0.25rem;
+  top: 0.85rem;
+  width: 24px;
+  height: 24px;
+  color: #f3ce6d;
+  animation: connectSparklePop 540ms cubic-bezier(0.22, 1.4, 0.36, 1) 260ms both;
+}
+
+.connect-sparkle-right {
+  right: 0.25rem;
+  bottom: 0.45rem;
+  width: 20px;
+  height: 20px;
+  color: #f2ccd4;
+  animation: connectSparklePop 540ms cubic-bezier(0.22, 1.4, 0.36, 1) 360ms both;
+}
+
+/* Mustard-Yellow Pill Kicker */
+.connect-hand-kicker {
+  display: inline-block;
+  padding: 0.24rem 1.05rem;
+  border-radius: 999px;
+  background: linear-gradient(175deg, #fbe8a6 0%, #f1cc68 100%);
+  color: var(--accent-burgundy);
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 1.9vw, 1.38rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  box-shadow: 0 8px 18px rgba(10, 2, 4, 0.34);
+  animation: connectKickerToss 580ms cubic-bezier(0.22, 1.25, 0.36, 1) 60ms both;
+}
+
+.connect-cinematic-title {
+  margin: 0.25rem 0 0.08rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.3vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.06;
+  color: var(--nameplate-bg);
+  text-shadow:
+    0 6px 20px rgba(12, 2, 5, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+  animation: connectHeadingThrow 680ms cubic-bezier(0.22, 1.28, 0.36, 1) 110ms both;
+}
+
+.connect-hand-underline {
+  width: clamp(195px, 28vw, 290px);
+  height: 16px;
+  color: #b83a4b;
+  filter: drop-shadow(0 2px 6px rgba(12, 2, 5, 0.38));
+  margin-top: 0.08rem;
+}
+
+.connect-hand-underline path {
+  stroke-dasharray: 310;
+  stroke-dashoffset: 310;
+  animation: connectUnderlineDraw 650ms cubic-bezier(0.22, 1, 0.36, 1) 360ms forwards;
+}
+
+/* Vertically Balanced Content Stage */
+.connect-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-bottom: clamp(0.4rem, 1.5vh, 1rem);
+}
+
+.connect-stage .connect-horizontal-spread {
+  width: 100%;
+  align-items: stretch;
+}
+
+/* Irregular Cream Paper Cut-out Invite Card */
+.connect-stage .connect-invite-card {
+  justify-content: space-between;
+  padding: clamp(1.4rem, 2.5vh, 2rem) clamp(1.35rem, 2vw, 1.85rem);
+  border-radius: 22px 6px 26px 8px;
+  border: 1px solid rgba(212, 188, 138, 0.85);
+  border-top: 5px solid var(--accent-burgundy);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(122, 31, 43, 0.028) 0,
+      rgba(122, 31, 43, 0.028) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(175deg, #fffdf7 0%, #f7ebd2 100%);
+  animation: connectInviteToss 680ms cubic-bezier(0.22, 1.24, 0.36, 1) 180ms both;
+}
+
+.connect-invite-pill {
+  align-self: flex-start;
+  padding: 0.22rem 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(175deg, #fde8d8 0%, #f6d1b6 100%);
+  color: var(--accent-burgundy);
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: 1px solid rgba(122, 31, 43, 0.18);
+  transform: rotate(-1.5deg);
+}
+
+.connect-stage .connect-invite-body {
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  line-height: 1.65;
+  margin: 0;
+  animation: connectIntroPop 520ms cubic-bezier(0.22, 1.2, 0.36, 1) 360ms both;
+}
+
+.connect-stage .connect-copy-stack {
+  animation: connectButtonPop 540ms cubic-bezier(0.22, 1.28, 0.36, 1) 460ms both;
+}
+
+.connect-stage .copy-email-btn {
+  background: linear-gradient(175deg, #fbe8a6 0%, #f1cc68 100%);
+  border-color: rgba(122, 31, 43, 0.28);
+  color: var(--accent-burgundy);
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(15, 3, 6, 0.14);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1.3, 0.36, 1),
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.connect-stage .copy-email-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: var(--accent-burgundy);
+  color: var(--text-light);
+}
+
+.connect-stage .copy-email-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.connect-stage .connect-links-grid {
+  gap: clamp(0.95rem, 1.8vh, 1.35rem);
+}
+
+.connect-stage .connect-card {
+  padding: clamp(1.15rem, 2vh, 1.55rem) clamp(1.15rem, 1.7vw, 1.5rem);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1.3, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 200ms ease;
+}
+
+/* 4 Distinct Shapes & Coordinated Colours */
+.connect-shape-rounded-pink {
+  border-radius: 22px 18px 24px 16px;
+  border-top: 4px solid #b83a4b;
+  background:
+    radial-gradient(circle at 85% 18%, rgba(255, 255, 255, 0.5) 0%, transparent 45%),
+    linear-gradient(172deg, #fdf0f3 0%, #f2d5dc 100%);
+}
+
+.connect-shape-rounded-pink .connect-icon-badge {
+  border-radius: 999px;
+  background: rgba(184, 58, 75, 0.16);
+}
+
+.connect-shape-cutout-lavender {
+  border-radius: 6px 26px 8px 22px;
+  border-top: 4px solid #7e5a9b;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(126, 90, 155, 0.03) 0,
+      rgba(126, 90, 155, 0.03) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    linear-gradient(172deg, #f6f1fc 0%, #e4d8f2 100%);
+}
+
+.connect-shape-cutout-lavender .connect-icon-badge {
+  border-radius: 12px 4px 12px 4px;
+  background: rgba(126, 90, 155, 0.16);
+  color: #5b3878;
+}
+
+.connect-shape-arch-sage {
+  border-radius: 32px 12px 32px 12px;
+  border-top: 4px solid #5c7c4e;
+  background:
+    radial-gradient(circle at 18% 85%, rgba(255, 255, 255, 0.45) 0%, transparent 45%),
+    linear-gradient(172deg, #f3f8ef 0%, #dbe8d2 100%);
+}
+
+.connect-shape-arch-sage .connect-icon-badge {
+  border-radius: 50%;
+  background: rgba(92, 124, 78, 0.18);
+  color: #3f5d34;
+}
+
+.connect-shape-ticket-peach {
+  border-radius: 18px 6px 20px 26px;
+  border-top: 4px solid #c97a4b;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(201, 122, 75, 0.03) 0,
+      rgba(201, 122, 75, 0.03) 1px,
+      transparent 1px,
+      transparent 26px
+    ),
+    linear-gradient(172deg, #fff5ec 0%, #f6dac4 100%);
+}
+
+.connect-shape-ticket-peach .connect-icon-badge {
+  border-radius: 8px 14px 8px 14px;
+  background: rgba(201, 122, 75, 0.18);
+  color: #914922;
+}
+
+.connect-card-toss {
+  animation: connectCardToss var(--toss-duration, 680ms)
+    cubic-bezier(0.22, 1.24, 0.36, 1) var(--toss-delay, 220ms) both;
+}
+
+.connect-card-toss .connect-icon-badge {
+  animation: connectIconPop 480ms cubic-bezier(0.22, 1.35, 0.36, 1)
+    var(--icon-delay, 320ms) both;
+}
+
+.connect-stage .connect-card:hover,
+.connect-stage .connect-card:focus-visible {
+  transform: translateY(-6px) rotate(0deg) scale(1.02);
+}
+
+.connect-stage .connect-card:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 4px;
+}
+
+.connect-stage .connect-card:active {
+  transform: translateY(-1px) scale(0.975);
+}
+
+@media (max-width: 1120px) {
+  .connect-deco-layer {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .connect-stage {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connect-hand-kicker,
+  .connect-cinematic-title,
+  .connect-header-sparkle,
+  .connect-hand-underline path,
+  .connect-deco-circle,
+  .connect-deco-pill,
+  .connect-deco-starburst,
+  .connect-stage .connect-invite-card,
+  .connect-stage .connect-invite-body,
+  .connect-stage .connect-copy-stack,
+  .connect-card-toss,
+  .connect-card-toss .connect-icon-badge {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+
+  .connect-stage .connect-card:hover,
+  .connect-stage .copy-email-btn:hover {
+    transform: none;
+  }
+}

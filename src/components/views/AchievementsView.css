@@ -1,0 +1,659 @@
+@keyframes achievementsHeaderEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) rotate(-3deg) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(3px) rotate(1deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes achievementsStarPop {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-35deg);
+  }
+  70% {
+    opacity: 0.95;
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    opacity: 0.78;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes achievementsUnderlineDraw {
+  0% {
+    stroke-dashoffset: 300;
+    opacity: 0.35;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.achievements-page {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.achievements-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1460px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle Wall Scrapbook Accents */
+.achievements-wall-doodles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ach-wall-star {
+  position: absolute;
+  color: rgba(243, 206, 109, 0.35);
+}
+
+.ach-wall-star-1 {
+  width: 20px;
+  height: 20px;
+  left: 3%;
+  top: 22%;
+}
+
+.ach-wall-star-2 {
+  width: 16px;
+  height: 16px;
+  right: 3.5%;
+  bottom: 18%;
+}
+
+.ach-wall-sticker {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+.ach-sticker-sage {
+  width: 34px;
+  height: 34px;
+  right: 2.5%;
+  top: 28%;
+  background: #c5d9b5;
+  border: 1.5px dashed rgba(68, 96, 56, 0.45);
+}
+
+.ach-sticker-pink {
+  width: 26px;
+  height: 26px;
+  left: 2.5%;
+  bottom: 16%;
+  background: #f0c4ce;
+}
+
+/* Centered Scrapbook Heading */
+.achievements-cinematic-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0.1rem auto clamp(0.75rem, 1.8vh, 1.35rem);
+  padding: 0 2.5rem;
+  max-width: 740px;
+  animation: achievementsHeaderEnter 600ms cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+.achievements-header-star {
+  position: absolute;
+  pointer-events: none;
+}
+
+.achievements-header-star-left {
+  left: 0.25rem;
+  top: 0.8rem;
+  width: 22px;
+  height: 22px;
+  color: #f3ce6d;
+  animation: achievementsStarPop 520ms cubic-bezier(0.22, 1.35, 0.36, 1) 240ms both;
+}
+
+.achievements-header-star-right {
+  right: 0.25rem;
+  bottom: 1.4rem;
+  width: 18px;
+  height: 18px;
+  color: #f2ccd4;
+  animation: achievementsStarPop 520ms cubic-bezier(0.22, 1.35, 0.36, 1) 340ms both;
+}
+
+.achievements-hand-kicker {
+  font-family: var(--font-hand);
+  font-size: clamp(1.2rem, 2vw, 1.48rem);
+  color: rgba(251, 240, 207, 0.9);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+
+.achievements-cinematic-title {
+  margin: 0.15rem 0 0.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.3vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.06;
+  color: var(--nameplate-bg);
+  text-shadow:
+    0 4px 16px rgba(12, 2, 5, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.achievements-hand-underline {
+  width: clamp(190px, 28vw, 280px);
+  height: 16px;
+  color: #b83a4b;
+  filter: drop-shadow(0 2px 6px rgba(12, 2, 5, 0.38));
+  margin-top: 0.08rem;
+}
+
+.achievements-hand-underline path {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: achievementsUnderlineDraw 720ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+}
+
+.achievements-header-subtitle {
+  margin: 0.4rem auto 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  line-height: 1.3;
+  color: rgba(251, 240, 207, 0.88);
+}
+
+@keyframes polaroidWallEnter {
+  0% {
+    opacity: 0;
+    transform: translate(var(--from-x, 0px), var(--from-y, 24px))
+      rotate(var(--from-rot, 0deg)) scale(0.76);
+  }
+  66% {
+    opacity: 1;
+    transform: translateY(calc(var(--polaroid-offset-y, 0px) - 5px))
+      rotate(calc(var(--polaroid-rot, 0deg) * -0.45)) scale(1.03);
+  }
+  84% {
+    transform: translateY(calc(var(--polaroid-offset-y, 0px) + 2px))
+      rotate(calc(var(--polaroid-rot, 0deg) * 1.15)) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(var(--polaroid-offset-y, 0px))
+      rotate(var(--polaroid-rot, 0deg)) scale(1);
+  }
+}
+
+@keyframes polaroidPickUp {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) scale(0.78) translateY(28px) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+/* Organic Polaroid Wall — Balanced & Viewport-Fitted */
+.polaroid-wall {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.95rem, 2.2vh, 1.65rem) clamp(1.2rem, 2.5vw, 2.25rem);
+  align-content: center;
+  align-items: stretch;
+  padding: 0.35rem 0.25rem 0.65rem;
+  transition: opacity 280ms ease, filter 280ms ease;
+}
+
+.polaroid-wall-dimmed {
+  opacity: 0.36;
+  filter: blur(1.5px);
+  pointer-events: none;
+}
+
+/* Individual Polaroid Frame */
+.polaroid-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(0.75rem, 1.3vh, 1rem) clamp(0.85rem, 1.3vw, 1.15rem)
+    clamp(0.85rem, 1.4vh, 1.15rem);
+  border: 1px solid rgba(212, 188, 138, 0.75);
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    linear-gradient(175deg, #fffdf7 0%, #f6ebd1 100%);
+  color: var(--text-dark);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow:
+    0 18px 34px rgba(10, 2, 4, 0.45),
+    0 4px 0 rgba(205, 185, 145, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateY(var(--polaroid-offset-y, 0px))
+    rotate(var(--polaroid-rot, 0deg));
+  animation: polaroidWallEnter 640ms cubic-bezier(0.22, 1.18, 0.36, 1)
+    var(--polaroid-delay, 0ms) both;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    border-color 200ms ease;
+}
+
+/* Subtle Coordinated Frame Tints */
+.polaroid-theme-burgundy {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    linear-gradient(175deg, #fffdf9 0%, #f7e6e4 100%);
+}
+
+.polaroid-theme-lavender {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    linear-gradient(175deg, #fcfaff 0%, #ede4f5 100%);
+}
+
+.polaroid-theme-mustard {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    linear-gradient(175deg, #fffdf5 0%, #f9ecc4 100%);
+}
+
+.polaroid-theme-sage {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    linear-gradient(175deg, #fafdf8 0%, #e4eedd 100%);
+}
+
+.polaroid-theme-pink {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    linear-gradient(175deg, #fffafc 0%, #f6e1e7 100%);
+}
+
+.polaroid-theme-cream {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    linear-gradient(175deg, #fffdf7 0%, #f6ebd1 100%);
+}
+
+.polaroid-card:hover,
+.polaroid-card-hovered {
+  z-index: 10;
+  border-color: var(--accent-gold);
+  transform: perspective(900px)
+    translateY(calc(var(--polaroid-offset-y, 0px) - 10px))
+    rotate(0deg)
+    rotateX(var(--tilt-rx, 0deg))
+    rotateY(var(--tilt-ry, 0deg))
+    scale(1.035);
+  box-shadow:
+    0 30px 54px rgba(8, 1, 3, 0.58),
+    0 6px 0 rgba(205, 185, 145, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.polaroid-card:active {
+  transform: translateY(calc(var(--polaroid-offset-y, 0px) - 2px))
+    scale(0.985) rotate(var(--polaroid-rot, 0deg));
+}
+
+.polaroid-card:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 4px;
+}
+
+.polaroid-paper-clip {
+  position: absolute;
+  top: -13px;
+  right: 18px;
+  width: 22px;
+  height: 40px;
+  color: #b48a3e;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(10, 2, 4, 0.35));
+}
+
+.polaroid-washi-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg);
+  width: 72px;
+  height: 20px;
+  border-inline: 1px dashed rgba(122, 31, 43, 0.25);
+  box-shadow: 0 2px 6px rgba(15, 3, 6, 0.2);
+  pointer-events: none;
+}
+
+.polaroid-tape-lavender {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(205, 178, 228, 0.78) 0 6px,
+    rgba(235, 222, 247, 0.78) 6px 12px
+  );
+}
+
+.polaroid-tape-sage {
+  transform: translateX(-50%) rotate(2deg);
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(166, 194, 152, 0.78) 0 8px,
+    rgba(218, 232, 209, 0.78) 8px 14px
+  );
+}
+
+.polaroid-tape-mustard {
+  transform: translateX(-50%) rotate(-1.8deg);
+  background: rgba(235, 195, 102, 0.76);
+}
+
+/* Polaroid Photo Window */
+.polaroid-photo-window {
+  position: relative;
+  width: 100%;
+  height: clamp(118px, 17.5vh, 195px);
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid rgba(122, 31, 43, 0.16);
+  background: linear-gradient(155deg, #3c161d 0%, #240a0f 100%);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.polaroid-hand-note {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  padding: 0.1rem 0.48rem;
+  border-radius: 3px;
+  background: rgba(251, 240, 207, 0.92);
+  color: var(--accent-burgundy);
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 2px 6px rgba(10, 2, 4, 0.35);
+  pointer-events: none;
+}
+
+.polaroid-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.polaroid-card:hover .polaroid-photo-img {
+  transform: scale(1.03);
+}
+
+.polaroid-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-align: center;
+  color: rgba(251, 240, 207, 0.85);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(168, 128, 66, 0.18) 0%, transparent 70%),
+    linear-gradient(155deg, #3a141b 0%, #22080d 100%);
+}
+
+.polaroid-photo-placeholder svg {
+  width: 40px;
+  height: 40px;
+  color: var(--accent-gold);
+  opacity: 0.85;
+}
+
+.polaroid-slot-label {
+  font-family: var(--font-hand);
+  font-size: clamp(1.22rem, 1.45vw, 1.42rem);
+  font-weight: 700;
+  color: var(--nameplate-bg);
+}
+
+.polaroid-placeholder-large p {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  color: rgba(255, 246, 234, 0.82);
+  max-width: 36ch;
+  line-height: 1.5;
+}
+
+.polaroid-placeholder-large code {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+/* Polaroid Caption */
+.polaroid-caption-area {
+  margin-top: 0.65rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.polaroid-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 1.25vw, 1.2rem);
+  line-height: 1.26;
+  color: var(--accent-burgundy);
+}
+
+.polaroid-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.65rem;
+  margin-top: 0.45rem;
+}
+
+.polaroid-org {
+  font-size: clamp(0.88rem, 1.02vw, 0.98rem);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.polaroid-year {
+  font-family: var(--font-hand);
+  font-size: clamp(1.22rem, 1.45vw, 1.42rem);
+  font-weight: 700;
+  color: var(--accent-burgundy);
+}
+
+/* Enlarged Polaroid Modal */
+.polaroid-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(18, 4, 7, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  transition: opacity 260ms ease;
+}
+
+.polaroid-backdrop-closing {
+  opacity: 0;
+}
+
+.polaroid-enlarged-card {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 2rem 1.75rem 1.75rem;
+  border: 1px solid var(--paper-border);
+  border-top: 5px solid var(--section-accent, #cd9cc4);
+  border-radius: 4px;
+  background: linear-gradient(175deg, #fffdf8 0%, #f6ebd1 100%);
+  color: var(--text-dark);
+  box-shadow:
+    0 32px 64px rgba(6, 1, 2, 0.68),
+    0 6px 0 rgba(205, 185, 145, 0.55);
+  animation: polaroidPickUp 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 260ms ease, opacity 260ms ease;
+}
+
+.polaroid-enlarged-closing {
+  opacity: 0;
+  transform: perspective(1000px) scale(0.8) translateY(20px);
+}
+
+.polaroid-enlarged-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.polaroid-close-btn {
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgba(122, 31, 43, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 252, 244, 0.88);
+  color: var(--accent-burgundy);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.polaroid-close-btn:hover {
+  background: var(--accent-burgundy);
+  color: var(--text-light);
+}
+
+.polaroid-enlarged-photo-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid rgba(122, 31, 43, 0.2);
+  background: #240a0f;
+}
+
+.polaroid-enlarged-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.polaroid-enlarged-details {
+  margin-top: 1.25rem;
+}
+
+.polaroid-enlarged-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.polaroid-enlarged-title {
+  margin: 0.5rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  color: var(--accent-burgundy);
+}
+
+.polaroid-enlarged-desc {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-dark);
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 1024px) {
+  .achievements-wall-doodles {
+    display: none;
+  }
+
+  .polaroid-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .polaroid-wall {
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+  }
+
+  .polaroid-card {
+    transform: rotate(calc(var(--polaroid-rot, 0deg) * 0.45));
+  }
+
+  .polaroid-card:hover {
+    transform: translateY(-4px) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievements-cinematic-header,
+  .achievements-header-star,
+  .achievements-hand-underline path,
+  .polaroid-card,
+  .polaroid-enlarged-card {
+    animation: none;
+    transition: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .polaroid-card,
+  .polaroid-card:hover,
+  .polaroid-card-hovered {
+    transform: rotate(calc(var(--polaroid-rot, 0deg) * 0.4));
+  }
+}

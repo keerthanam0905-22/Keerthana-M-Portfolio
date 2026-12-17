@@ -1,0 +1,33 @@
+:root {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+  --font-sans: 'Plus Jakarta Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --board-bg: #5f1822;
+  --board-deep: #3b0d14;
+  --board-highlight: #79222e;
+  --wood-frame: #6c3d24;
+  --wood-frame-edge: #402111;
+
+  --nameplate-bg: #fbf0cf;
+  --nameplate-border: #d9be83;
+
+  --note-bg: #f5e2a3;
+  --note-bg-bottom: #ebd385;
+  --note-shadow: 0 12px 22px rgba(20, 4, 8, 0.42), 0 3px 6px rgba(20, 4, 8, 0.28);
+
+  --paper-bg: #fcf6e8;
+  --paper-warm: #f8eed8;
+  --paper-border: #e4d5b4;
+  --paper-shadow: 0 14px 30px rgba(20, 4, 8, 0.36);
+
+  --text-dark: #241715;
+  --text-muted: #5b4440;
+  --text-light: #fff6ea;
+  --accent-burgundy: #7a1f2b;
+  --accent-gold: #e3b857;
+  --thread-red: rgba(212, 60, 68, 0.65);
+
+  --transition-fast: 200ms ease;
+  --transition-scene: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}

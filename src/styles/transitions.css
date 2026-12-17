@@ -1,0 +1,50 @@
+@keyframes cameraAmbientDrift {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes boardFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.scene-camera-ambient {
+  animation: cameraAmbientDrift 10s ease-out forwards;
+  will-change: transform;
+}
+
+.scene-camera-zoom-out {
+  transform: scale(1.08) !important;
+  opacity: 0;
+  transition:
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 650ms ease 150ms;
+}
+
+.scene-board-enter {
+  animation: boardFadeIn 500ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-camera-ambient {
+    animation: none;
+    transform: none;
+  }
+
+  .scene-camera-zoom-out {
+    transform: none !important;
+    transition: opacity 150ms linear;
+  }
+
+  .scene-board-enter {
+    animation: none;
+  }
+}

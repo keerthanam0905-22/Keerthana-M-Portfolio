@@ -1,0 +1,663 @@
+/**
+ * Project entries for the MY PROJECTS view.
+ * Add new projects to this array; total count is derived automatically via projects.length.
+ */
+export const projects = [
+  {
+    id: 'mindease',
+    title: 'MindEase',
+    repoName: 'MindCloud',
+    category: 'Educational Technology / AI-Assisted Student Counselling',
+    tagline:
+      'Connecting Student Well-being, Academic Performance and Responsible AI.',
+    description:
+      'MindEase (repository: MindCloud) is a web-based student–teacher counselling management system built with Python, Flask, and MySQL. It enables students to submit counselling requests and continue conversations, teachers to manage requests with context-aware Gemma AI response suggestions via Ollama, and administrators to monitor counselling activity and institutional analytics.',
+    problem:
+      'Traditional college counselling often relies on informal conversations, making it difficult to maintain counselling histories, track follow-ups, identify students needing academic support, and understand institution-wide activity.',
+    solution:
+      'MindEase centralizes student–teacher counselling records, Excel-based academic performance monitoring with threshold classification, and human-in-the-loop Gemma AI response suggestions that teachers review before sending.',
+    tech: [
+      'Python',
+      'Flask',
+      'MySQL',
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'Jinja2',
+      'Gemma',
+      'Ollama',
+      'Pandas',
+      'OpenPyXL',
+      'Google Charts',
+      'Google Analytics 4',
+    ],
+    techCategories: [
+      { layer: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'Jinja2'] },
+      { layer: 'Backend', items: ['Python', 'Flask', 'Werkzeug'] },
+      { layer: 'Database', items: ['MySQL'] },
+      { layer: 'AI (Local)', items: ['Gemma', 'Ollama'] },
+      { layer: 'Data & Reports', items: ['Pandas', 'OpenPyXL'] },
+      { layer: 'Analytics', items: ['Google Charts', 'Google Analytics 4'] },
+    ],
+    architecture: [
+      'Student / Teacher / Admin Portals (HTML5, CSS3, JS, Jinja2)',
+      'Python + Flask Backend & Role-Based Access Control',
+      'MySQL Relational Database (8 tables)',
+      'Ollama + Gemma (Human-in-the-Loop Suggestions)',
+      'Pandas / OpenPyXL & Google Charts Analytics',
+    ],
+    screenshotSlots: [
+      {
+        title: 'Student Counselling Interface',
+        template: 'templates/student/dashboard.html · reply.html',
+        image: '/media/projects/mindease/student-counselling.jpeg',
+      },
+      {
+        title: 'Teacher AI-Assisted Conversation',
+        template: 'templates/teacher/reply.html',
+        image: '/media/projects/mindease/teacher-ai-conversation.jpeg',
+      },
+      {
+        title: 'Academic Performance Dashboard',
+        template: 'templates/teacher/performance.html',
+        image: '/media/projects/mindease/academic-performance.jpeg',
+      },
+    ],
+    status: 'Completed',
+    image: '/media/projects/mindease/student-counselling.jpeg',
+    imageAlt: 'MindEase application screenshot',
+    highlights: [
+      'Role-based authentication & session protection for Students, Teachers, and Administrators using Werkzeug password hashing.',
+      'Structured 8-table MySQL schema separating counselling requests, continuous messages, feedback, and academic records.',
+      'Context-aware Gemma AI response suggestions via local Ollama—kept strictly human-in-the-loop for teacher review.',
+      'Pandas & OpenPyXL spreadsheet ingestion with threshold-based classification (Needs Counselling / Average / Good) and Excel export.',
+      'Google Charts institutional analytics dashboard for counselling status and category distribution.',
+    ],
+    repoUrl: 'https://github.com/keerthanam0905-22/MindCloud',
+    liveUrl: '',
+    docsUrl: '',
+  },
+  {
+    id: 'smartbreath',
+    title: 'SmartBreath AI',
+    repoName: 'smartbreath-ai',
+    category: 'AI · Machine Learning · Air Quality Monitoring · Data Visualization',
+    tagline:
+      'Air-quality intelligence dashboard combining Random Forest AQI estimation, Folium geospatial mapping, and local Llama 3 insights.',
+    description:
+      'SmartBreath AI is a Python-based analytical prototype exploring Indian city air quality through a Streamlit dashboard, Random Forest AQI estimation, interactive Folium mapping, threshold-based alerts, and local Ollama (Llama 3) summaries.',
+    problem:
+      'Air pollution data is hard to interpret when pollutant concentrations, city comparisons, historical trends, and health guidance are scattered across separate views.',
+    solution:
+      'Unifies a national AQI overview, interactive India map, city-level pollutant composition, Random Forest AQI projections, and local Llama 3 summaries in one Streamlit dashboard backed by CSV data and a serialized Pickle model.',
+    tech: [
+      'Python',
+      'Streamlit',
+      'FastAPI',
+      'Uvicorn',
+      'Pandas',
+      'NumPy',
+      'Scikit-learn',
+      'Random Forest',
+      'Pickle',
+      'Plotly',
+      'Folium',
+      'Streamlit-Folium',
+      'Ollama',
+      'Llama 3',
+      'Requests',
+    ],
+    techCategories: [
+      { layer: 'Frontend', items: ['Streamlit', 'HTML', 'CSS'] },
+      { layer: 'Backend & API', items: ['Python', 'FastAPI', 'Uvicorn'] },
+      {
+        layer: 'ML & Data',
+        items: ['Scikit-learn', 'Random Forest', 'Pandas', 'NumPy', 'Pickle'],
+      },
+      {
+        layer: 'Visualisation & Map',
+        items: ['Plotly', 'Folium', 'Streamlit-Folium'],
+      },
+      { layer: 'Local LLM', items: ['Ollama', 'Llama 3', 'Requests'] },
+      { layer: 'Storage', items: ['CSV (processed_data.csv)', 'aqi_model.pkl'] },
+    ],
+    architecture: [
+      'Synthetic Dataset (backend/generate_dataset.py -> processed_data.csv)',
+      'Random Forest Training (PM2.5 & Temp, 150 trees -> aqi_model.pkl)',
+      'Streamlit Dashboard & City Detail (reads CSV & Pickle directly)',
+      'Local Ollama API (localhost:11434 -> Llama 3 insights)',
+    ],
+    standaloneNote:
+      'Standalone API: FastAPI (backend/app.py) -> /predict JSON (separate from Streamlit)',
+    screenshotSlots: [
+      {
+        title: 'National Air Quality Intelligence Dashboard',
+        template: 'frontend/dashboard.py · National AQI & status metrics',
+        image: '/media/projects/smartbreath/Screenshot 2026-12-17 193302.png',
+      },
+      {
+        title: 'National Pollution Hotspots (Top 5 Cities)',
+        template: 'frontend/dashboard.py · Top 5 AQI hotspots & risk levels',
+        image: '/media/projects/smartbreath/Screenshot 2026-12-17 193107.png',
+      },
+    ],
+    status: 'Prototype',
+    image: '/media/projects/smartbreath/Screenshot 2026-12-17 193302.png',
+    imageAlt: 'SmartBreath AI dashboard screenshot',
+    highlights: [
+      'Random Forest Regressor (150 estimators, random_state=42) trained on PM2.5 and temperature, serialized to models/aqi_model.pkl.',
+      'Interactive Folium India map with AQI-coloured city markers, search filtering, and CartoDB light/dark tile styles.',
+      'City-level Plotly breakdown of PM2.5, PM10, NO2, SO2, CO, and O3 alongside rule-based critical pollutant alerts and health protocols.',
+      'Local Llama 3 integration via Ollama (localhost:11434) with @st.cache_data and @st.cache_resource caching.',
+    ],
+    limitationsNote:
+      'Prototype note: uses a synthetically generated CSV dataset (not live sensor feeds), simulated 3-day feature projections (+3% PM2.5, +0.5°C/day), and has no verified model accuracy benchmarks or live deployment yet.',
+    repoUrl: 'https://github.com/keerthanam0905-22/smartbreath-ai',
+    liveUrl: '',
+    docsUrl: '',
+  },
+  {
+    id: 'civicpulse',
+    title: 'CivicPulse',
+    repoName: 'CivicPulse',
+    category: 'Civic Technology / GovTech',
+    tagline:
+      'Building smarter civic governance through geospatial intelligence, automated workflows and transparent complaint management.',
+    description:
+      'CivicPulse is a full-stack civic complaint management and geospatial governance platform connecting citizens, municipal administrators, and department staff. Built with React 19, TypeScript, FastAPI, and SQLAlchemy, it features algorithmic duplicate detection, human-reviewed master issues, department-specific SLA tracking, and Leaflet/OpenStreetMap visualization.',
+    problem:
+      'Municipal complaint handling often suffers from fragmented reporting channels, manual department allocation, repeated reports of the same issue, and limited visibility into SLA compliance.',
+    solution:
+      'Unifies citizen reporting, administrator oversight, and department staff queues with 150m Haversine + Jaccard/3-gram duplicate flagging, master issue consolidation, SLA deadline tracking, and evidence media processing.',
+    tech: [
+      'React 19',
+      'TypeScript',
+      'FastAPI',
+      'Python',
+      'SQLAlchemy',
+      'SQLite',
+      'Leaflet',
+      'OpenStreetMap',
+      'Recharts',
+      'Zustand',
+    ],
+    techLayers: [
+      {
+        layer: 'Frontend',
+        items: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router DOM', 'Axios', 'Zustand', 'Recharts', 'Leaflet', 'React Dropzone'],
+      },
+      {
+        layer: 'Backend',
+        items: ['Python', 'FastAPI', 'Uvicorn', 'SQLAlchemy', 'Pydantic', 'JWT', 'bcrypt', 'Pillow'],
+      },
+      {
+        layer: 'Database & Storage',
+        items: ['SQLite (default)', 'PostgreSQL support', 'LocalStorageService', 'S3StorageService (R2 compatible)'],
+      },
+      {
+        layer: 'Algorithms',
+        items: ['Haversine Distance (150m)', 'Jaccard Similarity', 'Character 3-Gram', 'Score: 0.55G + 0.45T', 'Department SLA Deadlines'],
+      },
+      {
+        layer: 'External Integrations',
+        items: ['OpenStreetMap Tiles', 'Browser Geolocation API', 'S3-Compatible Object Storage'],
+      },
+    ],
+    screenshotSlots: [
+      {
+        title: 'Administrative Control & Oversight',
+        file: 'frontend/src/pages/Admin/OverviewPage.tsx',
+        image: '/media/projects/civicpulse/Screenshot 2026-12-17 193727.png',
+      },
+      {
+        title: 'Complaint Submission Wizard',
+        file: 'frontend/src/components/Complaints/ComplaintForm.tsx',
+        image: '/media/projects/civicpulse/Screenshot 2026-12-17 193606.png',
+      },
+      {
+        title: 'Department Action Queue',
+        file: 'frontend/src/pages/Staff/StaffQueuePage.tsx',
+        image: '/media/projects/civicpulse/Screenshot 2026-12-17 193627.png',
+      },
+      {
+        title: 'Live Municipal Geospatial Map',
+        file: 'frontend/src/pages/MapPage.tsx',
+        image: '/media/projects/civicpulse/Screenshot 2026-12-17 193700.png',
+      },
+    ],
+    engineeringHighlights: [
+      {
+        title: 'Geospatial & Textual Duplicate Detection',
+        detail: 'Combines Haversine distance (150m default radius) with Jaccard token and character 3-gram similarity (Score = 0.55G + 0.45T, >= 0.50 threshold) — algorithmic matching, no AI/ML model.',
+        source: 'backend/routers/complaints.py',
+      },
+      {
+        title: 'Human-Reviewed Master Issue Management',
+        detail: 'Potential duplicates are flagged for administrator review (never auto-merged) and consolidated into ISS-YYYYMMDD-XXXX master issues via merge_complaints() / unmerge_complaint().',
+        source: 'backend/routers/complaints.py',
+      },
+      {
+        title: 'Department-Specific SLA Engine',
+        detail: 'Calculates deadlines from AssignmentTime + DepartmentSLA and flags overdue vs on-track complaints across department queues.',
+        source: 'backend/routers/analytics.py',
+      },
+      {
+        title: 'Assignment & Escalation Audit Trail',
+        detail: 'Dedicated SQLAlchemy entities track complaint updates, reassignments, staff escalations, and administrator notifications.',
+        source: 'backend/models.py',
+      },
+      {
+        title: 'Evidence Media-Processing Pipeline',
+        detail: 'Validates file signatures, strips EXIF metadata, optimizes images to WebP with thumbnails, and extracts MP4 duration/posters.',
+        source: 'backend/media_processor.py',
+      },
+      {
+        title: 'Abstracted Storage Architecture',
+        detail: 'BaseStorageService supports LocalStorageService and S3StorageService (with Cloudflare R2 endpoint compatibility, not a verified live deployment).',
+        source: 'backend/storage.py',
+      },
+    ],
+    workflowSteps: [
+      'Citizen Registration',
+      'Complaint Submission',
+      'Location & Evidence Capture',
+      'Backend Validation',
+      'Duplicate Detection (150m)',
+      'Department Routing',
+      'Administrator Assignment',
+      'Staff Resolution',
+      'SLA & Performance Monitoring',
+    ],
+    status: 'MVP / In Development',
+    image: '/media/projects/civicpulse/Screenshot 2026-12-17 193727.png',
+    imageAlt: 'CivicPulse application screenshot',
+    highlights: [
+      'Algorithmic duplicate detection combining 150m Haversine proximity (0.55) and Jaccard/3-gram text similarity (0.45).',
+      'Administrator-controlled master issue consolidation preserving individual citizen reports.',
+      'Department-configured SLA deadlines, WebP media optimization, and OpenStreetMap visualization.',
+    ],
+    repoUrl: 'https://github.com/keerthanam0905-22/CivicPulse',
+    liveUrl: '',
+    docsUrl: '',
+  },
+  {
+    id: 'manufacturing-assistant',
+    title: 'Manufacturing Assistant',
+    repoName: 'manufacturing-assistant',
+    category: 'AI · Manufacturing · Industrial Knowledge Management',
+    tagline:
+      'AI-Powered Industrial Knowledge & Manual Intelligence Platform using structure-aware Retrieval-Augmented Generation (RAG).',
+    description:
+      'Manufacturing Assistant is a Django and DRF platform designed to help industrial teams navigate machine manuals and answer technical questions using structure-aware RAG, Qdrant vector search, MySQL relational records, and local Ollama (Gemma 2B) generation.',
+    tech: [
+      'Python',
+      'Django',
+      'Django REST Framework',
+      'MySQL',
+      'Qdrant',
+      'Ollama',
+      'Gemma 2B',
+      'nomic-embed-text',
+      'PyMuPDF',
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'Bootstrap 5',
+    ],
+    techStackDetailed: [
+      { name: 'Python & Django', role: 'Django 5.2.18 backend & auth modules' },
+      { name: 'Django REST Framework', role: 'REST API endpoints & session tokens' },
+      { name: 'MySQL', role: 'Users, machines, manuals & query logs' },
+      { name: 'Qdrant', role: 'Cosine vector store (machine_manuals)' },
+      { name: 'Ollama & Gemma 2B', role: 'Local LLM answer generation' },
+      { name: 'nomic-embed-text', role: 'Default chunk & query embeddings' },
+      { name: 'PyMuPDF', role: 'Page-by-page PDF & TOC extraction' },
+      { name: 'HTML, CSS, JS & Bootstrap', role: 'Admin, Engineer & Supervisor UIs' },
+    ],
+    interfaces: [
+      {
+        title: 'Login Portal',
+        file: 'frontend/admin/index.html',
+        purpose:
+          'Role-checked authentication for Administrator, Engineer, and Supervisor accounts with session storage.',
+        image: '',
+      },
+      {
+        title: 'Administrator Dashboard',
+        file: 'frontend/admin/pages/dashboard.html',
+        purpose:
+          'Overview, Machines, Manuals & Docs, AI Knowledge Base, User Management, Activity Logs (Product Types marked Phase 2).',
+        image: '/media/projects/manufacturing-assistant/Manufacturing Assistant.png',
+      },
+      {
+        title: 'Engineer Dashboard',
+        file: 'frontend/engineer/index.html · query-history.html',
+        purpose:
+          'Ask AI technical manual Q&A interface, machine context display, and dedicated Query History screen.',
+        image: '',
+      },
+      {
+        title: 'Supervisor Dashboard',
+        file: 'frontend/supervisor/index.html',
+        purpose:
+          'Industrial-themed operational portal with registered machine, incident, sign-off, broadcast, and handover routes.',
+        image: '',
+      },
+    ],
+    ingestionSteps: [
+      '1. PDF manual upload via Manuals & Docs (manufacturing_search/views.py)',
+      '2. Text & TOC hierarchy extraction page by page (PyMuPDF · document_processor.py)',
+      '3. Structure-aware chunking preserving section, parent path & page (chunking.py)',
+      '4. Embedding generation via nomic-embed-text / Ollama (embeddings.py)',
+      '5. Vector + metadata storage in Qdrant collection machine_manuals (qdrant_store.py)',
+    ],
+    qaSteps: [
+      '6. Machine-specific semantic retrieval filtered by machine_id & manual_id (up to 8 chunks)',
+      '7. Grounded prompt generation with Gemma 2B via local Ollama (answer_engine.py · llm_generator.py)',
+      '8. Citation index validation & insufficient_evidence safe abstention when chunks are missing',
+    ],
+    status: 'Prototype',
+    image: '/media/projects/manufacturing-assistant/Manufacturing Assistant.png',
+    imageAlt: 'Manufacturing Assistant application screenshot',
+    highlights: [
+      'Structure-aware document chunking: preserves machine_id, manual_id, section title, parent section path, and page numbers.',
+      'Machine-specific retrieval: Qdrant search filters by machine ID and optional manual ID to isolate unrelated equipment.',
+      'Evidence-grounded responses: prompt instructs Gemma 2B to rely strictly on retrieved manual excerpts and include source references.',
+      'Safe abstention (insufficient_evidence): returns an insufficient-evidence response when Qdrant finds no relevant chunks.',
+      'Modular application architecture: separates role-based frontends, Django backend apps, MySQL relational models, and the AI engine.',
+    ],
+    qualificationNote:
+      'Verification note: sample dashboard KPIs are UI fallbacks (not live telemetry), Product Types is Phase 2, Ollama runs locally (not cloud-hosted), and production security/supervisor flows require further validation.',
+    repoUrl: 'https://github.com/keerthanam0905-22/manufacturing-assistant',
+    liveUrl: '',
+    docsUrl: '',
+  },
+  {
+    id: 'queuemind-ai',
+    title: 'QueueMind AI',
+    repoName: 'Queue_Mind_AI',
+    category: 'AI-powered IT Service Management / Intelligent Helpdesk',
+    tagline: 'Intelligent Support. Faster Resolution.',
+    description:
+      'QueueMind AI is an intelligent, multi-tenant IT helpdesk platform that transforms incoming support requests into classified, prioritised and intelligently routed incidents. It combines machine-learning classification, explainable priority scoring, semantic duplicate detection, incident clustering and knowledge-assisted troubleshooting to improve organisational support workflows.',
+    tech: [
+      'React 19',
+      'TypeScript',
+      'FastAPI',
+      'Python',
+      'MySQL',
+      'SQLAlchemy',
+      'Scikit-learn',
+      'Qdrant',
+      'Ollama',
+    ],
+    techLayers: [
+      {
+        layer: 'Frontend',
+        items: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'React Router 7', 'Axios', 'Lucide React'],
+      },
+      {
+        layer: 'Backend',
+        items: ['Python', 'FastAPI', 'Uvicorn', 'Pydantic', 'SQLAlchemy', 'Alembic'],
+      },
+      {
+        layer: 'Database',
+        items: ['MySQL', 'PyMySQL'],
+      },
+      {
+        layer: 'AI / ML',
+        items: ['Scikit-learn', 'TF-IDF', 'Multinomial Naive Bayes', 'NumPy', 'Sentence Transformers (optional)', 'Qdrant', 'Ollama', 'Qwen 2.5 7B (configured default)'],
+      },
+      {
+        layer: 'Security',
+        items: ['bcrypt', 'JWT', 'Role-Based Access Control'],
+      },
+    ],
+    problems: [
+      'Manual ticket classification across incoming support requests',
+      'Incorrect or inconsistent priority assignment',
+      'Duplicate incident reports for the same underlying outage',
+      'Slow department and support-team routing',
+      'Repeated troubleshooting of previously resolved issues',
+    ],
+    triageStages: [
+      'Ticket Submission',
+      'Classification',
+      'Priority Scoring',
+      'Duplicate Detection',
+      'Incident Clustering',
+      'Team Routing',
+      'Knowledge Retrieval',
+      'Human Review',
+    ],
+    intelligencePillars: [
+      {
+        num: '01',
+        title: 'Smart Classification',
+        points: [
+          'Scikit-learn TF-IDF + Multinomial Naive Bayes pipeline on an in-code training dataset',
+          'Predicts issue categories with confidence scores; flags low-confidence results for human review',
+        ],
+      },
+      {
+        num: '02',
+        title: 'Explainable Priority Engine',
+        points: [
+          'Evaluates impact, urgency, affected users, deadlines, recurring incidents, waiting-time ageing, and cluster escalation',
+          'Records explicit rules and evidence rather than an unexplained AI-generated score',
+        ],
+      },
+      {
+        num: '03',
+        title: 'Semantic Duplicate Detection & Incident Clustering',
+        points: [
+          'Organisation-scoped semantic similarity (0.88 exact / 0.70 likely / 0.50 similar)',
+          'Groups related reports and escalates priority by distinct affected users (2/3/5/10+)',
+        ],
+      },
+      {
+        num: '04',
+        title: 'Knowledge Intelligence',
+        points: [
+          'Organisation-scoped Qdrant retrieval over approved docs and verified historical resolutions',
+          'Explicit insufficient-evidence handling; distinct from optional local Ollama (qwen2.5:7b) summaries',
+        ],
+      },
+    ],
+    roles: [
+      { role: 'User', summary: 'Submit and track support tickets, comments, and attachments' },
+      { role: 'Help Desk', summary: 'Review AI triage, validate priority, confirm clusters, and route tickets' },
+      { role: 'Support Team Member', summary: 'Work on assigned tickets and record verified resolutions' },
+      { role: 'Support Team Lead', summary: 'Monitor team queues and balance engineer assignments' },
+      { role: 'Organisation Admin', summary: 'Manage organisation users, tickets, and active incident groups' },
+      { role: 'Platform Owner', summary: 'Oversee multi-tenant organisations and platform RBAC status' },
+    ],
+    architectureLayers: [
+      'React 19 + TypeScript Frontend',
+      'FastAPI REST Backend',
+      'Authentication, RBAC & Ticket Services',
+      'AI Triage Orchestrator',
+      'Classification / Priority / Duplicate Detection / Clustering / RAG',
+      'MySQL (Relational) + Qdrant (Vectors) + Optional Local Ollama',
+    ],
+    engineeringHighlights: [
+      'Explainable priority calculation with stored rules and evidence (category weight kept separate)',
+      'Multi-tenant organisation isolation across database queries and Qdrant vector retrieval',
+      'Distinct-user-based incident escalation preventing single-user spam from inflating priority',
+      'Semantic similarity search & historical resolution reuse for recurring problems',
+      'Human-reviewed ticket routing, audit history, and internal vs public collaboration notes',
+    ],
+    futureImprovements: [
+      'Complete and validate the full dashboard experience',
+      'Reconcile AI dependencies in backend/requirements.txt (numpy, scikit-learn, qdrant-client)',
+      'Resolve the embedding-dimension mismatch (128 configured vs 384 for all-MiniLM-L6-v2)',
+      'Improve production security (JWT secret hardening, token storage, revocation)',
+      'Enforce server-side attachment validation & persistent production file storage',
+      'Execute and validate automated backend tests and complete production deployment',
+    ],
+    status: 'In Progress',
+    image: '/media/projects/queuemind-ai/WhatsApp Image 2026-12-17 at 7.49.33 PM.jpeg',
+    imageAlt: 'QueueMind AI platform preview',
+    highlights: [
+      'Multi-signal explainable priority engine with stored justification rules.',
+      'Organisation-scoped semantic duplicate detection and distinct-user incident clustering.',
+      'Human-in-the-loop Help Desk triage backed by Qdrant knowledge retrieval.',
+    ],
+    repoUrl: 'https://github.com/keerthanam0905-22/Queue_Mind_AI',
+    liveUrl: '',
+    docsUrl: '',
+  },
+  {
+    id: 'anvaya',
+    title: 'ANVAYA',
+    repoName: 'Anvaya',
+    category: 'AI-powered Education Technology / Offline-first Learning Platform',
+    tagline: 'The World Is Your Classroom.',
+    description:
+      'Offline-first, bilingual (English and Kannada) AI learning assistant designed to connect everyday surroundings with classroom concepts for rural and government-school students.',
+    tech: [
+      'React 19',
+      'TypeScript 5.7',
+      'Vite 6',
+      'Python 3.11',
+      'FastAPI',
+      'SQLite',
+      'Ollama',
+      'Gemma 4 E4B',
+      'nomic-embed-text',
+      'Bayesian Knowledge Tracing',
+    ],
+    techLayers: [
+      {
+        layer: 'Frontend',
+        items: ['React 19', 'TypeScript 5.7', 'Vite 6', 'React Router 7', 'Lucide React', 'CSS3', 'vite-plugin-pwa'],
+        note: 'Bilingual student and teacher interfaces with classroom-friendly PWA delivery',
+      },
+      {
+        layer: 'Backend',
+        items: ['Python 3.11', 'FastAPI', 'Uvicorn', 'Pydantic Settings', 'HTTPX'],
+        note: 'REST API orchestration, validation, and async Ollama communication',
+      },
+      {
+        layer: 'Database',
+        items: ['SQLite'],
+        note: 'Local WAL-mode persistence for profiles, lessons, quiz history, and RAG chunks',
+      },
+      {
+        layer: 'Local AI',
+        items: ['Ollama', 'Gemma 4 E4B', 'nomic-embed-text'],
+        note: 'On-laptop vision identification, bilingual explanations, and textbook embeddings',
+      },
+      {
+        layer: 'Intelligent Learning',
+        items: ['Bayesian Knowledge Tracing', 'Cosine Similarity', 'Retrieval-Augmented Generation', 'Python Fraction', 'Python Decimal'],
+        note: 'Deterministic math engines paired with adaptive concept-mastery tracking',
+      },
+      {
+        layer: 'Document & Image Processing',
+        items: ['pypdf', 'Pillow'],
+        note: 'Text extraction from PDFs and in-memory uploaded image validation',
+      },
+    ],
+    problems: [
+      'Unreliable or unavailable internet connectivity in rural and government schools',
+      'Limited access to interactive digital learning resources',
+      'Abstract mathematics concepts disconnected from everyday surroundings',
+      'Language barriers in English-only educational tools (English & Kannada support needed)',
+      'Limited visibility into individual student progress and concept-level difficulty',
+    ],
+    pathASteps: [
+      'Everyday object photograph',
+      'Local Gemma vision identification',
+      'Student confirmation or correction',
+      'Contextual math lesson (Fractions, Decimals, Percentages, Geometry, Measurement)',
+      'Python-verified worked example',
+      'Adaptive quiz (BKT)',
+      'Learning progress update',
+    ],
+    pathBSteps: [
+      'Class (6–10) & subject selection',
+      'Student textbook question',
+      'Local nomic-embed-text embedding',
+      'SQLite cosine textbook retrieval',
+      'Evidence & filter validation',
+      'Gemma 4 E4B grounded explanation',
+      'Source & page citations (or insufficient-evidence notice)',
+    ],
+    engineHighlights: [
+      {
+        title: 'Context-to-Curriculum',
+        detail: 'Everyday objects become contextual learning examples only after student confirmation and topic compatibility checks.',
+      },
+      {
+        title: 'Verified Mathematics',
+        detail: 'Python Fraction and Decimal engines guarantee numerical correctness while Gemma generates bilingual explanations.',
+      },
+      {
+        title: 'Adaptive Learning',
+        detail: 'Bayesian Knowledge Tracing estimates concept mastery to prioritise weaker concepts during quiz selection.',
+      },
+      {
+        title: 'Grounded Knowledge Retrieval',
+        detail: 'Local embeddings, cosine similarity, page-level citations, and insufficient-evidence handling support textbook answers.',
+      },
+    ],
+    privacyPoints: [
+      'Local classroom inference through Ollama on the teacher laptop (no cloud AI dependency during class)',
+      'Local SQLite persistence without external cloud database storage',
+      'Classroom Wi-Fi access from student phones/browsers to the teacher laptop',
+      'Minimal student profile fields (no phone numbers, emails, or dates of birth)',
+      'Uploaded photographs processed in memory rather than stored in the database',
+      'Ollama bound to loopback so student devices do not connect directly to the AI service',
+    ],
+    implementedItems: [
+      'English & Kannada bilingual interface',
+      'Student profiles & returning-code lookup',
+      'Object identification & confirmation workflow',
+      'Five math topic engines with verified examples & quizzes',
+      'Bayesian Knowledge Tracing & progressive hints',
+      'Student progress tracking & teacher analytics components',
+      'Textbook RAG pipeline with class/subject filtering',
+    ],
+    incompleteItems: [
+      'Scanned-PDF OCR (scanned PDFs are flagged as requiring OCR)',
+      'Text-to-speech (placeholder control exists)',
+      'Separate IndicTrans2 integration (Kannada uses Gemma)',
+      'Complete independently verifiable NCERT PDF corpus',
+      'Verified production deployment & genuine dashboard screenshots',
+    ],
+    status: 'Work in Progress',
+    image: '',
+    imageAlt: 'ANVAYA learning platform preview',
+    highlights: [
+      'Offline-first local AI architecture powered by Ollama (Gemma 4 E4B & nomic-embed-text) and SQLite.',
+      'Dual learning pathways: object-based contextual math (Classes 6–8) and NCERT textbook RAG (Classes 6–10).',
+      'Deterministic Python math verification separated from natural-language explanation generation.',
+    ],
+    repoUrl: '',
+    liveUrl: '',
+    docsUrl: '',
+  },
+  {
+    id: 'skin-lesion-cnn',
+    title: 'Multi-Class Skin Lesion Classification Using Custom CNN',
+    category: 'UPCOMING PROJECT',
+    status: 'UPCOMING',
+    problem:
+      'Skin lesion classification using dermoscopic images is challenging because different lesion categories can have visually similar characteristics, and the dataset contains class imbalance. This project aims to explore how a custom CNN can help classify multiple skin lesion categories while addressing these challenges.',
+    plannedApproach: [
+      'Use the HAM10000 dermoscopic image dataset containing seven skin lesion classes.',
+      'Develop a custom Convolutional Neural Network (CNN).',
+      'Compare different loss functions to handle class imbalance.',
+      "Evaluate the model's classification performance.",
+      'Use Grad-CAM visualizations to understand which image regions influence model predictions.',
+    ],
+    image: '',
+    imageAlt: 'Multi-Class Skin Lesion Classification Using Custom CNN',
+    repoUrl: '',
+    liveUrl: '',
+    docsUrl: '',
+  },
+];
+
+export const getProjectCount = () => projects.length;
